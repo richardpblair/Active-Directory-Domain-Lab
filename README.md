@@ -1,205 +1,460 @@
-# Active-Directory-Domain-Lab
 
-## Table of Contents
-- [Project Overview](#project-overview)
-- [Step 1: Adding AD DC](#step-1-adding-ad-dc)
-- [Step 2: Adding Users](#step-2-adding-users)
-- [Step 3: Adding Workstations](#step-3-adding-workstations)
-- [Step 4: Group Policy](#step-4-creating-a-group-policy)
-- [Step 5: Security Groups](#step-5-security-groups)
-- [Lessons Learned](#lessons-learned)
+<p align="center">
+  <img src="assets/ad-project-banner.png" alt="Active Directory Identity Management Lab" width="100%">
+</p>
 
-## Project Overview
-Now that we have a sandbox lab setup, I will install an Active Directory Domain Controller (AD DC) for two purposes. 
-1.	Learn how Active Directory works by installing it and configuring it, and
-2.	To intentionally break and secure it in a controlled environment. 
+# Active Directory — Identity Management Lab
 
-In a previous project, “Breaking Things Safely: A Virtual Cybersecurity Home Lab,” I installed a Windows Server 2022 virtual machine and assigned it the IP address **10.0.0.40.** The goal of this project was to build a functional Active Directory environment to understand core domain services, organizational structure, and access control, while intentionally encountering and resolving common misconfigurations.
+**Centralized identity administration, Group Policy enforcement, and role-based access control in a virtual Windows enterprise lab.**
 
-## Step 1: Adding AD DC
-I renamed the Windows Server 2022 VM to Cyber AD DC Server, then started it and logged in with the credentials created during installation. In Server Manager, I navigated to Local Server, selected Ethernet, and configured a static IP address of **10.0.0.40** per my network diagram. I also set the preferred DNS server to 10.0.0.40, because Active Directory is tightly integrated with DNS and relies on internal service records to locate domain services such as authentication, LDAP, and Kerberos.
+![Category](https://img.shields.io/badge/Category-Identity_and_Access_Management-0F172A?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Completed-258452?style=for-the-badge)
+![Environment](https://img.shields.io/badge/Environment-Virtual_Lab-0891B2?style=for-the-badge)
 
-<img src="Images/Screenshot 2026-02-05 153615.png" alt="AD Network Settings" width="800">
+---
 
-<br>
+## 01 — Executive Summary
 
-Next, I added the Active Directory role. From **Manage > Add Roles and Features**, I selected **Active Directory Domain Services** and proceeded through the wizard. After reviewing the selections, I installed the role. Once installation was completed, I promoted the server to a Domain Controller by selecting **Add a new forest** and naming the root domain **cyberlabstx.com**. I chose **Windows Server 2016** as the forest and domain functional level, enabled DNS, and configured the Directory Services Restore Mode (DSRM) password. After reviewing the final configuration, I completed the promotion process.
- 
-<img src="Images/Screenshot 2026-01-27 142115.png" alt="AD Network Settings" width="800">  
+This project demonstrates the implementation and administration of a Windows Active Directory environment within a controlled virtual cybersecurity lab.
 
-<br>
+I deployed a Windows Server 2022 domain controller, configured DNS integration, established Organizational Units, enrolled a Windows 11 Pro workstation, and implemented centralized security and configuration policies through Group Policy.
 
-<img src="Images/Screenshot 2026-01-27 142344.png" alt="AD Network Settings" width="800">
- 
-<br>
+Department-based security groups and NTFS permissions were configured to demonstrate Role-Based Access Control (RBAC). Access control testing confirmed that an authorized Finance user could access the Finance department share, while an unauthorized Human Resources user was denied access.
 
-<img src="Images/Screenshot 2026-01-27 142604.png" alt="AD Network Settings" width="800">
+The project strengthened my practical understanding of identity and access management, Windows system administration, security policy enforcement, and technical troubleshooting.
 
-<br>
+## 02 — Project Snapshot
 
-<img src="Images/Screenshot 2026-01-27 143148.png" alt="AD Network Settings" width="800">
+| Category | Details |
+|---|---|
+| Author | Richard P. Blair |
+| Project Type | Hands-on Cybersecurity Lab |
+| Security Domain | Identity and Access Management (IAM) |
+| Status | Initial Implementation Completed |
+| Project Period | January – February 2026 |
+| My Role | Lab System Administrator |
+| Environment | Virtual Cybersecurity Home Lab |
+| Difficulty | Intermediate |
+| Server Platform | Windows Server 2022 |
+| Client Platform | Windows 11 Pro |
+| Primary Security Controls | Group Policy, RBAC, NTFS Permissions |
 
-<br>
+## 03 — Project Objectives
 
-<img src="Images/Screenshot 2026-01-27 143238.png" alt="AD Network Settings" width="800">
+The primary objectives of this project were to:
 
-<br>
+- Deploy and configure an Active Directory domain controller.
+- Establish integrated DNS services for domain operations.
+- Create Organizational Units for centralized administration.
+- Configure domain users and security groups.
+- Enroll a Windows 11 Pro workstation into the domain.
+- Implement centralized policies through Group Policy.
+- Establish department-based role-based access control.
+- Validate authorized and unauthorized resource access.
+- Identify, troubleshoot, and resolve configuration issues.
 
-<img src="Images/Screenshot 2026-01-27 143539.png" alt="AD Network Settings" width="800">
+### Success Criteria
 
-<br>
- 
-To verify the installation, I opened **Tools > DNS** from Server Manager. In DNS Manager, I navigated to **Forward Lookup Zones > cyberlabstx.com** and confirmed the presence of the **_tcp** and **_udp** service records, indicating that Active Directory and DNS were successfully integrated.
+| Criteria | Expected Outcome |
+|---|---|
+| Domain Services | Functional Active Directory domain |
+| DNS Integration | Domain service records present |
+| Workstation Enrollment | Successful domain membership |
+| Workstation Security | Automatic lock after 600 seconds |
+| User Policy | Centrally managed desktop wallpaper |
+| Authorized Access | Finance user can access Finance share |
+| Unauthorized Access | HR user is denied access to Finance share |
 
-<br>
+## 04 — Technologies and Tools
 
-<img src="Images/Screenshot 2026-01-27 150109.png" alt="AD Network Settings" width="800">
+| Technology | Practical Application |
+|---|---|
+| Windows Server 2022 | Domain controller and resource administration |
+| Windows 11 Pro | Domain-joined client workstation |
+| Active Directory Domain Services | Centralized identity and directory management |
+| DNS | Domain name resolution and service discovery |
+| Active Directory Users and Computers | User, group, and Organizational Unit management |
+| Group Policy Management | Centralized security and configuration policies |
+| VirtualBox | Virtualized laboratory infrastructure |
+| NTFS | File and folder access permissions |
+| SMB | Network file sharing |
+| PowerShell / Command Line | Policy updates and administrative troubleshooting |
+| VS Code | Technical project documentation |
+| Git and GitHub | Version control and project publication |
+| Affinity | Technical architecture diagrams and project graphics |
 
-<br>
- 
-## Step 2: Adding Users
+## 05 — Security Concepts Demonstrated
 
-Once AD DC was up, it was time to start adding Organizational Units (OU). I began by going to **Tools** and then **Active Directory Users and Computers**.  
+| Security Concept | Practical Application |
+|---|---|
+| Identity Management | Centralized administration of domain identities |
+| Authentication | Domain-based user authentication |
+| Authorization | Resource access determined by security group membership and permissions |
+| Role-Based Access Control (RBAC) | Department-based security groups |
+| Principle of Least Privilege | Restricting access to department-specific resources |
+| Security Policy Enforcement | Centralized workstation and user policies through GPOs |
+| Session Security | Automatic workstation locking after inactivity |
+| Access Control Validation | Testing successful and denied resource access |
+| Configuration Management | Centralized administration of users and workstations |
+| Security Troubleshooting | Identifying and resolving resource permission issues |
 
-<br>
+## 06 — Architecture and Topology
 
-<img src="Images/Screenshot 2026-02-03 194859.png" alt="AD Network Settings" width="800">
+The laboratory environment consists of a Windows Server 2022 domain controller and a Windows 11 Pro domain-joined workstation operating within a virtual cybersecurity home lab.
 
-<br>
- 
-I started by right-clicking on **cyberlabstx.com** and selecting **New > Organizational Unit** and creating the following OUs:
+Active Directory Domain Services provides centralized identity management, while integrated DNS supports domain service discovery. Group Policy provides centralized configuration management, and department-based security groups control access to shared resources.
+
+### Logical Architecture
+
+![Active Directory Logical Architecture](assets/ad-logical-architecture.png)
+
+### System Inventory
+
+| System | Operating System | Role | IP Address |
+|---|---|---|---|
+| CYBER-DC1 | Windows Server 2022 | Domain Controller, DNS, File Sharing | 10.0.0.40 |
+| CYBERPC1 | Windows 11 Pro | Domain-Joined Workstation | 10.0.0.15 |
+
+### Domain Configuration
+
+| Configuration | Value |
+|---|---|
+| Domain Name | cyberlabstx.com |
+| Forest Functional Level | Windows Server 2016 |
+| Domain Functional Level | Windows Server 2016 |
+| Preferred Client DNS | 10.0.0.40 |
+| Identity Platform | Active Directory Domain Services |
+
+### Organizational Unit Structure
+
+The following Organizational Units were established to support centralized administration and targeted Group Policy application:
+
 - Admins
 - Domain Users
 - Groups
 - Servers
 - Workstations
 
-<br>
+### Department Security Groups
 
-<img src="Images/Screenshot 2026-02-03 195005.png" alt="AD Network Settings" width="800">
+- Finance
+- Human Resources (HR)
+- Information Technology (IT)
 
-<br>
+## 07 — Implementation
 
-<img src="Images/Screenshot 2026-02-03 195837.png" alt="AD Network Settings" width="800">
+The project was implemented through five major stages.
 
-<br>
+### Stage 1 — Domain Controller Deployment
 
-With the OU structure in place, I proceeded to create a domain user account to validate authentication and policy application. I right-clicked **Domain Users > New > User**, then created one for myself. I filled out the information and clicked Next, and then filled out the password information, unchecking the “User must change password at next logon and clicking “Password never expires”. (Just this Time) and next. For now, that’s it. I will be creating more later in this project.
- 
- <br>
+- Configured a static IP address.
+- Installed Active Directory Domain Services.
+- Promoted Windows Server 2022 to a domain controller.
+- Established a new Active Directory forest.
+- Configured and verified DNS integration.
 
-<img src="Images/Screenshot 2026-02-03 195958.png" alt="AD Network Settings" width="800">
+### Stage 2 — Directory Administration
 
-<br>
- 
-<img src="Images/Screenshot 2026-02-03 200033.png" alt="AD Network Settings" width="600">
+- Created Organizational Units.
+- Established domain user accounts.
+- Organized directory objects for centralized management.
 
-<br>
+### Stage 3 — Workstation Enrollment
 
-<img src="Images/Screenshot 2026-02-03 200120.png" alt="AD Network Settings" width="600">
+- Deployed a Windows 11 Pro virtual machine.
+- Configured the workstation to use the domain controller for DNS.
+- Joined the workstation to the Active Directory domain.
+- Moved the computer object into the Workstations OU.
 
-<br>
+### Stage 4 — Group Policy Implementation
 
-## Step 3: Adding Workstations
-At this point, the only Windows VM I had created was a Windows 11 Home. Which can’t be added to a Domain, so I had to create a new VM using Windows 11 Pro. After setting it up, I gave it a static IP address of **10.0.0.15** and a preferred DNS of **10.0.0.40**. I right-clicked the Windows > System and the Advanced System Settings. In this panel, I went to the Computer Name tab, clicked **Change** select domain, entered cyberlabstx.com, entered my administrator credentials, The configuration was successfully completed. I went back to my Cyber AD DC Server and verified that CYBERPC1 had been successfully added under AD Users and Computers > Computers. I then moved it to the workstation OU.
+- Configured a workstation inactivity policy of 600 seconds.
+- Implemented a centrally managed desktop wallpaper policy.
+- Applied policy updates using gpupdate /force.
+- Troubleshot and resolved wallpaper resource permission issues.
 
-<br>
+### Stage 5 — Role-Based Access Control
 
-<img src="Images/Screenshot 2026-02-05 072634.png" alt="AD Network Settings" width="800">
+- Created department-based security groups.
+- Assigned fictional laboratory users to their respective groups.
+- Configured department file shares.
+- Applied share and NTFS permissions.
+- Validated authorized and unauthorized resource access.
 
-<br>
- 
+### Detailed Implementation Guide
 
-## Step 4: Creating a Group Policy
-With a domain user and workstation properly placed in their respective Organizational Units, I configured Group Policy Objects (GPOs) to enforce centralized controls.
+The complete installation walkthrough, configuration procedures, troubleshooting notes, and original screenshots are available in the following document:
 
-### Workstations
+[Active Directory Implementation Guide](docs/implementation-guide.md)
 
-1.	Open **Tools > Group Policy Management** here you will expand Forest > Domains > cyberlabstx.com. I right-clicked the **Workstation** OU and clicked **Create a GPO in this domain, and link it here…** I named it “GPO workstations Lockscreen”. I right-clicked the GPO, clicked EDIT, and navigated through the editor to Computer Configuration > Policies> Windows Settings > Security Settings > Local Policies > Security Options. I found “Interactive logon: Machine inactivity limit” and set the limit to 600 sec. I went back to my CYBERPC1, opened the terminal, executed gpupdate /force, waited 10 min, and the screen locked as expected.
+## 08 — Methodology
 
-<br>
+The project followed an iterative implementation and validation approach:
 
-<img src="Images/Screenshot 2026-02-05 075747.png" alt="AD Network Settings" width="800">
+1. Environment planning and preparation.
+2. Infrastructure deployment.
+3. Directory and identity configuration.
+4. Security policy implementation.
+5. Access control configuration.
+6. Functional testing and validation.
+7. Troubleshooting and remediation.
+8. Technical documentation.
 
-<br>
- 
-### Domain Users
+Configuration issues encountered during implementation were investigated, corrected, and retested to verify the intended functionality.
 
-2.	Open **Tools > Group Policy Management** here you will expand Forest > Domains > cyberlabstx.com. I right-clicked the Domain_User OU and clicked **Create a GPO in this domain, and linked it here…** I named it “GPO User Wallpaper”. I right-clicked the GPO, clicked EDIT, and navigated through the editor to User Configuration > Policies > Administrative Templates: Policy definitions > Desktop > Desktop. I opened “Desktop Wallpaper,” enabled it, and set the wallpaper to \\\CYBER-DC1\Wallpapers\cyberlabtx.jpg, a custom wallpaper I made for this project. I then verfied over at CYBERPC1, updated the GP, logged out and back in, and got a blank screen. 
+## 09 — Testing and Validation
 
-<br>
+Functional and security testing was conducted to evaluate the effectiveness of the implemented Active Directory services, Group Policy configurations, and resource access controls.
 
-<img src="Images/Screenshot 2026-02-05 093033.png" alt="AD Network Settings" width="800">
+| Test ID | Test Description | Expected Result | Actual Result | Status |
+|---|---|---|---|---|
+| T-001 | AD DS and DNS integration | Domain service records present | Service records verified | PASS |
+| T-002 | Workstation domain enrollment | Successful domain membership | CYBERPC1 successfully joined the domain | PASS |
+| T-003 | Workstation inactivity policy | Screen locks after 600 seconds | Workstation locked as expected | PASS |
+| T-004 | Desktop wallpaper policy | Centrally managed wallpaper displayed | Initially failed; successful after permission remediation | PASS AFTER REMEDIATION |
+| T-005 | Authorized Finance access | Finance user can access Finance share | Access granted | PASS |
+| T-006 | Unauthorized HR access | HR user cannot access Finance share | Access denied | PASS |
 
-<br>
+### Validation Summary
 
-<img src="Images/Screenshot 2026-02-05 080129.png" alt="AD Network Settings" width="800">
+All six documented test scenarios ultimately achieved their expected outcomes.
 
-<br>
- 
-I knew something was wrong, so after searching online and consulting CHATGPT, I realized that even though I had shared the folder, Domain Users needed security permissions. I clicked Security > Edit > Add, entered Domain Users, and set permissions for them. Switched back to CYBERPC1, updated the GP, logged out and back in, and got the correct background.
+The desktop wallpaper policy initially failed because the domain users lacked the necessary NTFS permissions to access the network-hosted wallpaper resource. After correcting the permissions and refreshing Group Policy, the wallpaper displayed successfully.
 
-This issue reinforced the importance of understanding that NTFS permissions are enforced independently of Group Policy and must explicitly allow access for domain users when using network-based resources.
+Access control testing demonstrated that resource permissions could be enforced through department-based security group membership.
 
-<br>
+## 10 — Technical Evidence
 
-<img src="Images/Screenshot 2026-02-05 102350.png" alt="AD Network Settings" width="800">
+Technical evidence was collected throughout the implementation process to document system configurations, security controls, troubleshooting activities, and validation results.
 
-<br>
+| Evidence ID | Description | Related Test | Evidence |
+|---|---|---|---|
+| E-001 | Logical architecture | Project infrastructure | [View Diagram](assets/ad-logical-architecture.png) |
+| E-002 | AD DS and DNS configuration | T-001 | [View Evidence](screenshots/01-domain-controller/) |
+| E-003 | Organizational Unit configuration | Directory administration | [View Evidence](screenshots/02-directory-administration/) |
+| E-004 | Domain workstation enrollment | T-002 | [View Evidence](screenshots/03-workstation-enrollment/) |
+| E-005 | Workstation inactivity policy | T-003 | [View Screenshot](screenshots/04-group-policy/01-workstation-inactivity-policy.png) |
+| E-006 | Wallpaper configuration and remediation | T-004 | [View Evidence](screenshots/04-group-policy/) |
+| E-007 | Department security groups | Access control implementation | [View Evidence](screenshots/05-access-control/) |
+| E-008 | Department resource access testing | T-005, T-006 | [View Implementation Guide](docs/implementation-guide.md#step-5-security-groups) |
 
-<img src="Images/Screenshot 2026-02-05 120959.png" alt="AD Network Settings" width="800">
 
-<br>
+### Supporting Documentation
 
-## Step 5: Security Groups
-Now we connect people to roles. I created three department-based security groups (IT, HR, Finance) to represent organizational roles. I also created additional fictional users to cyberlabstx.com and added them to groups. Access was granted exclusively through department-based security groups rather than individual user accounts, in accordance with the role-based access control (RBAC) principle.
-- **Finance:**
-    - Daniel Wright
-    - Kevin Brown
-    - Rachel Chen
-    - Susan Miller
-- **HR:**
-    - Linda Roberts
-    - Mark Hill
-    - Nina Garcia
-- **IT:**
-    - Alex Morgan
-    - Jamie Lee
-    - Sam Patel
-    - Taylor Nguyen
- 
-<br>
+- [Logical Architecture Diagram](assets/ad-logical-architecture.png)
+- [Detailed Implementation Guide](docs/implementation-guide.md)
 
-<img src="Images/Screenshot 2026-02-08 083814.png" alt="AD Network Settings" width="800">
+Original implementation screenshots are retained within the repository to support the documented technical outcomes.
 
-<br>
+## 11 — Results and Metrics
 
-<img src="Images/Screenshot 2026-02-05 141949.png" alt="AD Network Settings" width="800">
+### Project Outcome
 
-<br>
+The project successfully established a functional Active Directory laboratory environment supporting centralized identity administration, policy enforcement, and department-based resource access.
 
-I then created a folder in the C:\ drive and named it “Shares”. In that folder, I created 3 subfolders of Finance data, HR data, and IT data. I enabled sharing and added the correct department to the security tabs. I switched over to CYBERPC1, logged in as Daniel Wright from finance, went to the file explorer, and typed in \\CYBER-DC1\Finance_Data, and the folder opened. I logged out and back in with Linda Roberts from HR, and was refused access, as shown below.
- 
-<br>
+### Implementation Metrics
 
-<img src="Images/Screenshot 2026-02-05 144855.png" alt="AD Network Settings" width="800">
+| Metric | Result |
+|---|---|
+| Active Directory Domains | 1 |
+| Domain Controllers | 1 |
+| Domain-Joined Workstations | 1 |
+| Custom Organizational Units | 5 |
+| Department Security Groups | 3 |
+| Department File Shares | 3 |
+| Custom Group Policies Implemented | 2 |
+| Documented Test Scenarios | 6 |
+| Test Scenarios Ultimately Passed | 6 |
+| Documented Configuration Issues Resolved | 2 |
 
-<br>
+### Key Findings
 
-## Lessons Learned
+- Active Directory functionality depends heavily on correctly configured DNS services.
+- Organizational Units support targeted Group Policy application.
+- Network-hosted Group Policy resources require appropriate access permissions.
+- Department-based security groups simplify resource permission management.
+- Positive and negative access testing provide valuable evidence of authorization behavior.
 
-1. Active Directory is not just a single tool, but a system of integrated services that must function together. A misconfiguration in one area, such as DNS or permissions, can cause issues in other areas that may not be immediately obvious.
+## 12 — Challenges and Troubleshooting
 
-2. Organizational Units (OUs) allow administrators to apply Group Policy in a targeted and controlled manner without impacting unrelated objects. Proper OU design simplifies management and reduces repetitive administrative tasks when adding or removing users and computers.
+### Challenge 1 — Workstation Domain Enrollment
 
-3. User policies and computer policies serve different purposes. Computer policies apply to a system regardless of who is logged in, while user policies follow the user account and apply across domain-joined systems.
+**Problem:**
+The original Windows 11 Home virtual machine could not join the Active Directory domain.
 
-4. Windows edition matters when joining a domain. Attempting to join a Home edition system demonstrated that not all Windows editions support Active Directory, reinforcing the importance of identifying operating system capabilities early in the deployment process.
+**Investigation:**
+Reviewed the operating system edition and its domain membership capabilities.
 
-5. Testing multiple scenarios is critical for validating access controls. Verifying permissions using different user accounts helped confirm that access was correctly assigned and denied based on group membership.
+**Root Cause:**
+Windows 11 Home does not support joining a traditional Active Directory domain.
 
-6. Troubleshooting is a core administrative skill. Resolving issues such as Group Policy not applying due to permission constraints emphasized the value of a methodical approach, using tools like gpupdate and rsop to identify and resolve configuration problems.
+**Resolution:**
+Deployed a Windows 11 Pro virtual machine and configured its network settings to use the domain controller for DNS.
 
-## Next Steps
+**Verification:**
+Successfully joined CYBERPC1 to the domain and verified its computer object in Active Directory Users and Computers.
 
-Future iterations of this lab will focus on securing the Active Directory environment by implementing stronger password policies, account lockout rules, auditing, and simulated attack scenarios to further develop defensive and troubleshooting skills.
+### Challenge 2 — Group Policy Wallpaper Deployment
+
+**Problem:**
+The centrally managed desktop wallpaper displayed a blank screen after Group Policy was applied.
+
+**Investigation:**
+Reviewed the Group Policy configuration, network resource location, and file permissions.
+
+**Root Cause:**
+Domain users lacked the necessary NTFS permissions to access the network-hosted wallpaper resource.
+
+**Resolution:**
+Modified the resource permissions to grant the required access to domain users.
+
+**Verification:**
+Refreshed Group Policy, signed out, and signed back in to confirm that the configured wallpaper displayed successfully.
+
+### Troubleshooting Summary
+
+These challenges reinforced the importance of identifying system dependencies, reviewing configuration requirements, investigating resource permissions, and validating corrective actions.
+
+## 13 — Security Considerations
+
+### Implemented Security Controls
+
+| Risk | Potential Impact | Implemented Control |
+|---|---|---|
+| Unauthorized department resource access | Exposure of restricted information | Department security groups and resource permissions |
+| Unattended workstation | Unauthorized session access | Automatic workstation locking after 600 seconds |
+| Inconsistent workstation configuration | Configuration drift | Centralized Group Policy management |
+| Individual permission assignments | Administrative complexity and excessive access | Department-based RBAC |
+
+### Laboratory Limitations
+
+This project represents an initial Active Directory implementation rather than a fully hardened production environment.
+
+The following controls were not implemented or comprehensively validated within the documented project scope:
+
+- Advanced password and account lockout policies.
+- Privileged account separation.
+- Comprehensive Active Directory security auditing.
+- Centralized security event monitoring.
+- Domain controller redundancy.
+- Backup and disaster recovery testing.
+- Advanced network segmentation and lateral movement controls.
+
+### Laboratory Account Configuration
+
+A non-expiring password setting was used during initial test-account configuration.
+
+This was a laboratory convenience rather than a production security recommendation. Production account security should follow organizational authentication policies and applicable security guidance.
+
+### Production Considerations
+
+Before deploying a similar environment into production, additional security hardening, risk assessment, monitoring, access reviews, recovery planning, and security validation would be necessary.
+
+## 14 — Lessons Learned
+
+### Technical Knowledge
+
+- Active Directory relies on integrated services that must function together.
+- DNS configuration is essential for domain service discovery.
+- Operating system capabilities must be evaluated before deployment.
+- Organizational Units and security groups serve different administrative purposes.
+- Share and NTFS permissions determine effective resource access.
+
+### Security Knowledge
+
+- Authentication and authorization are separate security functions.
+- Role-based access control simplifies permission administration.
+- Centralized policies support consistent security configuration.
+- Positive and negative testing are essential for access control validation.
+- Functional implementation does not establish comprehensive security.
+
+### Professional Development
+
+- Systematic troubleshooting and root cause analysis.
+- Configuration management and technical validation.
+- Technical diagramming and infrastructure documentation.
+- Evidence-based reporting of technical results.
+- Version control and professional project publication.
+
+## 15 — Future Improvements
+
+Future iterations of this laboratory environment will focus on additional defensive security capabilities.
+
+- [ ] Configure and validate password and account lockout policies.
+- [ ] Separate privileged and standard user accounts.
+- [ ] Implement and review advanced security auditing.
+- [ ] Analyze Windows authentication and security events.
+- [ ] Integrate centralized logging with a SIEM platform.
+- [ ] Evaluate Active Directory security configurations.
+- [ ] Implement and test backup and recovery procedures.
+- [ ] Conduct authorized defensive security testing.
+- [ ] Document remediation activities and security improvements.
+
+## 16 — Repository Structure
+
+    Active-Directory-Domain-Lab/
+    ├── assets/          # Project banner and visual branding
+    ├── docs/            # Architecture and implementation guide
+    ├── screenshots/     # Organized technical evidence
+    ├── reports/         # Testing and validation reports
+    ├── checklists/      # Security and publication reviews
+    ├── .gitignore       # Git exclusion rules
+    └── README.md       # Main project documentation
+
+### Documentation
+
+- [Implementation Guide](docs/implementation-guide.md)
+- [Logical Architecture](assets/ad-logical-architecture.png)
+
+## 17 — References and Resources
+
+The following technical resources provide additional information about the technologies and security concepts demonstrated in this project.
+
+### Microsoft Learn
+
+- [Active Directory Domain Services Overview](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/active-directory-domain-services)
+- [Installing Active Directory Domain Services](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/install-active-directory-domain-services--level-100-)
+- [DNS and Active Directory Domain Services](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/dns-and-ad-ds)
+- [Group Policy Management Console](https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-management-console)
+- [Group Policy Processing](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing)
+- [Windows Access Control](https://learn.microsoft.com/windows/security/identity-protection/access-control/access-control)
+
+### Related Projects
+
+- [Virtual Cybersecurity Home Lab](https://github.com/richardpblair/Home-Lab-Setup)
+- [Professional Cybersecurity Portfolio](https://richardpblair.github.io/)
+
+## 18 — Ethical Use Disclaimer
+
+This project was conducted for educational and professional development purposes within an authorized virtual laboratory environment.
+
+The systems, user accounts, departmental resources, and security configurations documented in this project were established for technical learning and controlled testing.
+
+This project is not intended to represent a fully hardened production Active Directory environment.
+
+Any implementation of these techniques in an operational environment should follow organizational security policies, change management procedures, and appropriate authorization.
+
+## 19 — Author
+
+### Richard P. Blair
+
+**Cybersecurity Student | CompTIA Certified | U.S. Army Veteran**
+
+| Category | Details |
+|---|---|
+| University | Western Governors University |
+| Degree | B.S. Cybersecurity and Information Assurance |
+| Expected Graduation | 2027 |
+| Professional Interests | Cybersecurity Operations, Identity and Access Management, Cloud Security |
+
+### Professional Links
+
+- [LinkedIn](https://www.linkedin.com/in/richardpblair/)
+- [Cybersecurity Portfolio](https://richardpblair.github.io/)
+- [GitHub](https://github.com/richardpblair)
+
+---
+
+> Build it. Break it safely. Understand it. Secure it. Document it.
+
+**Discipline | Integrity | Continuous Learning**
